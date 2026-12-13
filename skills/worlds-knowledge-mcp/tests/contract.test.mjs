@@ -59,7 +59,11 @@ assert.match(agentYaml, /transport: "streamable_http"/);
 assert.match(agentYaml, /url: "https:\/\/mcp\.claude-world\.com\/mcp"/);
 assert.match(agentYaml, /allow_implicit_invocation: true/);
 assert.equal(evals.schema_version, 1);
-assert.equal(evals.cases.length, 4);
+assert.equal(evals.cases.length, 6);
+assert.match(skill, /each command/i);
+assert.match(skill, /match_mode/);
+assert.match(connection, /worlds_list_cli_versions/);
+assert.match(skill, /grok mcp list-tools <NAME>/);
 assert.deepEqual(
   evals.cases.map((item) => item.id),
   [
@@ -67,6 +71,8 @@ assert.deepEqual(
     'codex-profile-syntax',
     'grok-only-authorized-fix',
     'multi-cli-work-plan',
+    'grok-server-diagnostics',
+    'article-recall',
   ],
 );
 assert.equal(evals.cases[0].expected.first_tool, 'worlds_advise_hard_problem');

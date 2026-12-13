@@ -23,11 +23,15 @@ grok mcp add --transport http --scope user worlds-knowledge https://mcp.claude-w
 grok mcp doctor worlds-knowledge --json
 ```
 
-After connecting, ask the client to inventory the `worlds_*` tools. If `worlds_advise_hard_problem` or the model-aware tools are absent, the connected server is older than this skill's contract; update the MCP registration or server rather than inventing a fallback selector.
+A saved registration only confirms the settings. Open a new conversation and ask the client to call the server.
+
+> Look up my CLI in Knowledge MCP. Show the release version, capture date and reference link. Tell me if the lookup fails.
+
+Check the tool history for a successful `worlds_list_cli_versions` call. The captured version may differ from your installation. If a tool is missing, refresh the connection and inspect the available tools. A client can choose to answer from memory unless prompted to verify.
 
 Add this durable project instruction when automatic use is desired:
 
-> Before answering Claude Code, Codex CLI, or Grok Build command, configuration, workflow, model, or effort questions, query the worlds-knowledge MCP. For a single hard problem call worlds_advise_hard_problem first. Treat the live account model catalog as authoritative.
+> Before answering Claude Code, Codex CLI, or Grok Build command, configuration, workflow, model, or effort questions, query the worlds-knowledge MCP. Verify each command and its required arguments. For article history, search the website metadata by keyword. For a single hard problem call worlds_advise_hard_problem first. Treat the live account model catalog as authoritative.
 
 ## Install this Skill
 

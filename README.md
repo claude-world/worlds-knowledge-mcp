@@ -47,6 +47,13 @@ The examples use user scope deliberately. Grok's project-folder trust applies to
 every repo-local MCP server, hook, and LSP server, so review all project
 configuration before switching to `--scope project`.
 
+To confirm a live connection, start a new conversation and try the following.
+
+> Use Knowledge MCP to show the captured version, date and reference link for my CLI. Tell me if the lookup fails.
+
+Look for a successful `worlds_list_cli_versions` call. The Codex `mcp get`
+command above checks registration only. Clients decide when to invoke tools.
+
 ## Install the Skill
 
 The Skill teaches an agent *when* to query the MCP and in what order — the
@@ -89,7 +96,7 @@ and describe the expected CLI rather than its provider API, or the build fails.
 | Tool | Purpose |
 | --- | --- |
 | `worlds_search_knowledge` | Retrieve bounded multilingual evidence from the source-checked core |
-| `worlds_search_articles` | Find article summaries and links by topic, version, month, site, language or kind |
+| `worlds_search_articles` | Search by keyword, version or month. Verify summaries marked `related` before citing. |
 | `worlds_get_document` | Fetch a manual's summary and canonical link |
 | `worlds_compare_cli_workflows` | Compare the same intent across the three CLIs, in separate evidence groups |
 | `worlds_list_catalog` | Inspect counts, provenance, and publication status |

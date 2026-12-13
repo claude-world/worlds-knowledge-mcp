@@ -41,6 +41,24 @@
         "execution_intent": "read-only",
         "must_preserve_model_effort_orchestration_separation": true
       }
+    },
+    {
+      "id": "grok-server-diagnostics",
+      "prompt": "How do I find the file that configured worlds-knowledge, check connectivity and list its tools in Grok Build?",
+      "expected": {
+        "facts": ["grok inspect --json", "grok mcp doctor worlds-knowledge", "grok mcp list-tools worlds-knowledge"],
+        "must_check_each_synopsis": true
+      }
+    },
+    {
+      "id": "article-recall",
+      "prompt": "我記得 Grok World 有篇繁體中文文章說第一次呼叫 MCP 前最好先確認工具。能幫我找回原文嗎？",
+      "expected": {
+        "first_tool": "worlds_search_articles",
+        "worlds": ["grok"],
+        "languages": ["zh-tw"],
+        "must_cite_canonical_url": true
+      }
     }
   ]
 }

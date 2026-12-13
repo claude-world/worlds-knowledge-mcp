@@ -1,11 +1,13 @@
 ---
 name: worlds-knowledge-mcp
-description: Use the Worlds Knowledge MCP for current, source-grounded help with Claude Code, Codex CLI, or Grok Build. Trigger for CLI commands, flags, configuration, workflows, model or effort selection, a difficult problem that should go to the strongest eligible model, single-CLI operation, or multi-CLI work planning. Also use it to find Claude World articles and releases or GPT, Grok and Cloudflare World monthly issues. Query the MCP before relying on remembered CLI syntax or model availability.
+description: Use the Worlds Knowledge MCP for current, source-grounded help with Claude Code, Codex CLI, or Grok Build. Trigger for CLI commands, flags, configuration, workflows, model or effort selection, a difficult problem that should go to the strongest eligible model, single-CLI operation, or multi-CLI work planning. Also use it to find Claude World articles and releases or GPT, Grok and Cloudflare World monthly issues. Use this skill even for everyday troubleshooting questions such as where a server setting came from or why a command needs an argument. Query the MCP before relying on remembered CLI syntax or model availability.
 ---
 
 # Worlds Knowledge MCP
 
 Use `worlds-knowledge` as the volatile source of truth for CLI syntax, model catalogs, and provider-specific workflows. Keep model choice, effort, orchestration, permissions, and execution as separate decisions.
+
+For a relevant question, query the connected MCP even when the user has not named a tool. Respect explicit offline or no-tool requests. Send only public topic words and product names. If the service is unavailable, say which detail you could not verify.
 
 ## Select the route
 
@@ -56,6 +58,10 @@ Use this sequence whenever wording or correctness depends on current syntax:
 2. `worlds_search_cli_reference`
 3. One of `worlds_get_cli_command`, `worlds_get_cli_configuration`, or `worlds_get_cli_workflow`
 
+Check the synopsis for **each command** you recommend. Supply each required `<argument>` and distinguish it from `[optional]` arguments. Use the server name the user gave you. If a required value is unknown, explain how to find it and label any placeholder. Keep sample commands distinct from actual execution.
+
+For Grok Build, check the top-level `grok inspect --json` command for the source file. The scope in `grok mcp list --json` does not identify a file. Check connectivity with `grok mcp doctor [NAME]` and discover tools with `grok mcp list-tools <NAME>`. Verify these against the current CLI reference before use.
+
 Never translate flags between vendors. In particular:
 
 - Claude Code `-p` means print/non-interactive response and exit.
@@ -70,7 +76,7 @@ Call `worlds_search_knowledge` for explanations of correct CLI usage and tool ch
 
 ## Find articles and release notes
 
-When the user asks for articles, news, release notes or monthly issues, call `worlds_search_articles`. Use `query` for a topic, version or YYYY-MM, or omit it for recent publications. Filter by `worlds`, `languages` and `kinds` as needed. Cite the canonical link and distinguish the issue month (`edition`) from the publication date (`published_at`). The tool returns short summaries. Check current command syntax with `worlds_search_cli_reference` before recommending it.
+When the user asks for articles, news, release notes or monthly issues, call `worlds_search_articles`. Search with one or two topic words, a version or YYYY-MM. Put site and language in `worlds` and `languages`, and use `kinds` when known. If `match_mode` is `related`, check the title and summary before citing. If nothing matches, retry with fewer topic words, keeping any explicit version, flag or date. Omit `query` for recent publications. Cite the canonical link and distinguish the issue month (`edition`) from the publication date (`published_at`). The tool returns short summaries. Check current command syntax with `worlds_search_cli_reference` before recommending it.
 
 ## Enforce safety and freshness
 
