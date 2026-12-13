@@ -28,6 +28,7 @@ for (const tool of [
   'worlds_get_cli_configuration',
   'worlds_get_cli_workflow',
   'worlds_search_knowledge',
+  'worlds_search_articles',
   'worlds_get_document',
 ]) assert.match(skill, new RegExp(`\\b${tool}\\b`));
 

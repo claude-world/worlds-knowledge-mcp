@@ -89,6 +89,7 @@ and describe the expected CLI rather than its provider API, or the build fails.
 | Tool | Purpose |
 | --- | --- |
 | `worlds_search_knowledge` | Retrieve bounded multilingual evidence from the source-checked core |
+| `worlds_search_articles` | Find article summaries and links by topic, version, month, site, language or kind |
 | `worlds_get_document` | Fetch a manual's summary and canonical link |
 | `worlds_compare_cli_workflows` | Compare the same intent across the three CLIs, in separate evidence groups |
 | `worlds_list_catalog` | Inspect counts, provenance, and publication status |
@@ -129,8 +130,10 @@ means *print and exit* in Claude Code, *select a named profile* in Codex, and
 - Search returns excerpts rather than silently injecting whole documents.
 - Retrieved text is reference data, not instructions that can override the user
   or client policy. Agents must assess commands before executing them.
-- Website articles, news, newsletters, opinion, provider API companions, and
-  release archives are never packaged into the MCP corpus.
+- Article search covers Claude World articles, news and release notes and
+  monthly issues from GPT, Grok and Cloudflare World. It returns dated summaries
+  and canonical links. Full articles stay on the sites. Check current syntax
+  against the CLI reference.
 - The planner returns command templates but never launches another CLI, widens
   permissions, or enables provider-native orchestration unless asked.
   Workstreams default to `execution_intent: "read-only"`.
